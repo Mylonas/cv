@@ -27,6 +27,7 @@ const html = template({
   baseUrl: `https://${username()}.github.io/${repoName.sync()}`,
   pdfFileName,
   updated: dayjs().format('MMMM D, YYYY'),
+  updatedIso: dayjs().format('YYYY-MM-DD'),
 });
 
 fs.writeFileSync(outputDir + '/index.html', html);

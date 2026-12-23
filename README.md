@@ -16,7 +16,7 @@ npm start        # local dev server at http://localhost:8080
 Edit [`src/metadata/metadata.js`](src/metadata/metadata.js) to update your details:
 
 - `name`, `title`, `summary` — header info
-- `facts` — contact links (location, email, GitHub, LinkedIn)
+- `facts` — contact links (location, email, GitHub, GitLab)
 - `skills` — skill bars with proficiency percentages
 - `positions` — work experience entries
 - `education` — degree entries
