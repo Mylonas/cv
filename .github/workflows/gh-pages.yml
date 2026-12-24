@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,6 +21,10 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
+
+      # Ubuntu 23.10+ blocks the user namespaces Chromium's sandbox needs.
+      - name: Allow Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       - run: npm run build
 
