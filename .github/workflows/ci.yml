@@ -1,0 +1,25 @@
+name: CI
+
+# Builds the HTML and PDF on pull requests without publishing them.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+      - run: npm ci
+      # Ubuntu 23.10+ blocks the user namespaces Chromium's sandbox needs.
+      - name: Allow Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: npm run build
+      - name: Check the HTML and PDF were produced
+        run: test -s dist/index.html && ls dist/*.pdf && test -s dist/*.pdf

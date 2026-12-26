@@ -33,3 +33,9 @@ For a first-time deploy run:
 ```bash
 npm run deploy
 ```
+
+## Dependency updates
+
+Dependabot opens PRs weekly (minor and patch updates grouped) and CI builds the
+HTML and PDF without publishing. Merging is manual: `main` requires an approving
+review, so CI cannot merge them. A merge made by you publishes as usual.
